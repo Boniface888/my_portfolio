@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Portfolio of a web developer and statistician' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav>
+      <a href={`${base}/`}>Home</a>
+      <a href={`${base}/projects`}>Projects</a>
+      <a href={`${base}/about`}>About</a>
+      <a href={`${base}/contact`}>Contact</a>
+    </nav>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
