@@ -1,0 +1,47 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+const projects = (await getCollection("projects")).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout
+    title="Projects | Boniface"
+    description="Web development and statistics projects"
+>
+    <div class="page-head reveal">
+        <span class="eyebrow">Portfolio</span>
+        <h1>Projects</h1>
+        <p>A collection of my web development and statistics work.</p>
+    </div>
+    <div class="filters reveal d1">
+        <button class="active" data-filter="all">
+            All
+        </button>
+        <button data-filter="web">Web development</button>
+        <button data-filter="statistics">Statistics</button>
+    </div>
+    <div class="grid reveal d2">
+        {projects.map((project) => (
+            <ProjectCard project={project} />
+        ))}
+    </div>
+</BaseLayout>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLElement>("[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>("[data-category]");
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const filter = button.dataset.filter;
+            buttons.forEach((b) => b.classList.toggle("active", b === button));
+            cards.forEach((card) => {
+                card.hidden =
+                    filter !== "all" && card.dataset.category !== filter;
+            });
+        });
+    });
+</script>

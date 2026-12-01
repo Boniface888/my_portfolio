@@ -1,9 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { url } from "../../utils/url";
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = await getCollection("projects");
   return projects.map((project) => ({
     params: { slug: project.id },
     props: { project },
@@ -12,11 +13,35 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const { title, description, tags, link, repo } = project.data;
 ---
-<BaseLayout title={project.data.title} description={project.data.description}>
-  <article>
-    <h1>{project.data.title}</h1>
-    <p>{project.data.description}</p>
+
+<BaseLayout title={`${title} | Boniface`} description={description}>
+  <a class="back" href={url("projects")}>
+    ← All projects
+  </a>
+  <div class="page-head reveal">
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  <div class="reveal d1">
+    {tags.map((t: string) => (
+      <span class="tag">{t}</span>
+    ))}
+    <p>
+      {link && (
+        <a class="btn" href={link}>
+          Live demo
+        </a>
+      )}
+      {repo && (
+        <a class="btn secondary" href={repo}>
+          Source code
+        </a>
+      )}
+    </p>
+  </div>
+  <article class="prose reveal d2">
     <Content />
   </article>
 </BaseLayout>

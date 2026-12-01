@@ -1,0 +1,24 @@
+---
+import { url } from "../utils/url";
+const { project } = Astro.props;
+const { title, description, date, category, tags } = project.data;
+---
+
+<article class="card" data-category={category}>
+    <span class="pill">
+        {category === "web" ? "Web development" : "Statistics"}
+    </span>
+    <h3>
+        <a href={url(`projects/${project.id}`)}>{title}</a>
+    </h3>
+    <p>{description}</p>
+    <div>
+        {tags.map((t: string) => (
+            <span class="tag">{t}</span>
+        ))}
+    </div>
+    <span class="more">
+        {date.toLocaleDateString("en-GB", { year: "numeric", month: "short" })}{" "}
+        · View project →
+    </span>
+</article>

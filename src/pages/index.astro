@@ -1,16 +1,99 @@
 ---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { url } from "../utils/url";
+
+const all = await getCollection("projects");
+const featured = all
+	.filter((p) => p.data.featured)
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.slice(0, 3);
+const webCount = all.filter((p) => p.data.category === "web").length;
+const statsCount = all.filter((p) => p.data.category === "statistics").length;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Boniface | Web Developer & Statistician">
+	<section class="hero">
+		<span class="badge reveal">
+			<span class="pulse"></span> Available for new projects
+		</span>
+		<h1 class="reveal d1">
+			I build the web.
+			<br />I make sense of <span class="grad">data.</span>
+		</h1>
+		<p class="lead reveal d2">
+			Web developer and statistician. I design fast, clean websites and
+			turn messy data into clear decisions.
+		</p>
+		<div class="actions reveal d3">
+			<a class="btn" href={url("projects")}>
+				See my work
+			</a>
+			<a class="btn secondary" href={url("contact")}>
+				Let's talk
+			</a>
+		</div>
+
+		<div class="stats reveal d4">
+			<div class="stat">
+				<strong class="grad">{all.length}</strong>
+				<span>Projects shipped</span>
+			</div>
+			<div class="stat">
+				<strong class="grad">{webCount}</strong>
+				<span>Web development</span>
+			</div>
+			<div class="stat">
+				<strong class="grad">{statsCount}</strong>
+				<span>Statistics & analysis</span>
+			</div>
+		</div>
+	</section>
+
+	<div class="section-title">
+		<div>
+			<span class="eyebrow">What I do</span>
+			<h2>Two skill sets, one goal</h2>
+		</div>
+	</div>
+	<div class="grid-2">
+		<div class="card">
+			<span class="icon">💻</span>
+			<h3>Web development</h3>
+			<p>
+				Fast, accessible, responsive websites and web apps, built with
+				modern tools.
+			</p>
+		</div>
+		<div class="card">
+			<span class="icon">📊</span>
+			<h3>Statistics & analysis</h3>
+			<p>
+				Statistical modelling, data analysis and visualization that
+				turns numbers into answers.
+			</p>
+		</div>
+	</div>
+
+	<div class="section-title">
+		<div>
+			<span class="eyebrow">Selected work</span>
+			<h2>Featured projects</h2>
+		</div>
+		<a href={url("projects")}>See all →</a>
+	</div>
+	<div class="grid">
+		{featured.map((project) => (
+			<ProjectCard project={project} />
+		))}
+	</div>
+
+	<section class="cta">
+		<h2>Have a project in mind?</h2>
+		<p>Let's build something great together.</p>
+		<a class="btn" href={url("contact")}>
+			Get in touch
+		</a>
+	</section>
+</BaseLayout>
