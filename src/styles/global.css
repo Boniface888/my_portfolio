@@ -580,3 +580,33 @@ main {
     border-radius: var(--radius);
     border: 1px solid var(--border);
 }
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.avatar {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    justify-self: center;
+    border-radius: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent), var(--shadow);
+}
+
+@media (max-width: 760px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .avatar {
+        max-width: 220px;
+        order: -1;
+        justify-self: start;
+    }
+}
