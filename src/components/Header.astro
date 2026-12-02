@@ -1,5 +1,7 @@
 ---
 import { url } from "../utils/url";
+const path = Astro.url.pathname;
+const current = (p: string) => (path.startsWith(url(p)) ? "page" : undefined);
 ---
 
 <header class="site-header">
@@ -8,9 +10,15 @@ import { url } from "../utils/url";
             <span class="logo-dot"></span>Boniface
         </a>
         <nav class="nav">
-            <a href={url("projects")}>Projects</a>
-            <a href={url("about")}>About</a>
-            <a href={url("contact")}>Contact</a>
+            <a href={url("projects")} aria-current={current("projects")}>
+                Projects
+            </a>
+            <a href={url("about")} aria-current={current("about")}>
+                About
+            </a>
+            <a href={url("contact")} aria-current={current("contact")}>
+                Contact
+            </a>
             <a class="btn" href={url("contact")}>
                 Hire me
             </a>

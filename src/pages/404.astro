@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { url } from "../utils/url";
+---
+
+<BaseLayout title="Page not found | Boniface">
+    <div class="page-head">
+        <span class="eyebrow">404</span>
+        <h1>This page doesn't exist</h1>
+        <p>The link may be broken, or the page may have moved.</p>
+        <p style="margin-top:1.5rem;">
+            <a class="btn" href={url()}>
+                Back to home
+            </a>
+        </p>
+    </div>
+</BaseLayout>

@@ -1,10 +1,18 @@
 ---
 import { url } from "../utils/url";
 const { project } = Astro.props;
-const { title, description, date, category, tags } = project.data;
+const { title, description, date, category, tags, image } = project.data;
 ---
 
 <article class="card" data-category={category}>
+    {image && (
+        <img
+            class="thumb"
+            src={url(image)}
+            alt={`${title} screenshot`}
+            loading="lazy"
+        />
+    )}
     <span class="pill">
         {category === "web" ? "Web development" : "Statistics"}
     </span>

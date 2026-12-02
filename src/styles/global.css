@@ -559,3 +559,24 @@ main {
         grid-template-columns: 1fr;
     }
 }
+
+.nav a[aria-current] {
+    color: var(--fg);
+}
+
+.thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.hero-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    margin: 1.5rem 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
