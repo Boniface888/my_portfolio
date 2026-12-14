@@ -1,4 +1,5 @@
 :root {
+    color-scheme: dark;
     --bg: #0a0b14;
     --fg: #eef0ff;
     --muted: #b9bfdf;
@@ -11,18 +12,17 @@
     --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --bg: #f7f8ff;
-        --fg: #14152b;
-        --muted: #414765;
-        --accent: #5b3df5;
-        --accent-2: #00586f;
-        --card: rgba(255, 255, 255, 0.8);
-        --card-hover: #ffffff;
-        --border: rgba(20, 21, 43, 0.1);
-        --shadow: 0 10px 40px rgba(60, 60, 120, 0.12);
-    }
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f8ff;
+    --fg: #14152b;
+    --muted: #414765;
+    --accent: #5b3df5;
+    --accent-2: #00586f;
+    --card: rgba(255, 255, 255, 0.8);
+    --card-hover: #ffffff;
+    --border: rgba(20, 21, 43, 0.1);
+    --shadow: 0 10px 40px rgba(60, 60, 120, 0.12);
 }
 
 * {
@@ -39,10 +39,10 @@ body {
     color: var(--fg);
     line-height: 1.65;
     background:
-        radial-gradient(55rem 38rem at 85% -10%, rgba(124, 92, 255, 0.28), transparent 60%),
-        radial-gradient(45rem 30rem at -10% 15%, rgba(34, 211, 238, 0.16), transparent 60%),
+        radial-gradient(48rem 40rem at 83% 21rem, rgba(116, 92, 255, 0.17), transparent 70%),
+        radial-gradient(46rem 38rem at 0% 7rem, rgba(34, 211, 238, 0.10), transparent 70%),
         var(--bg);
-    background-attachment: fixed;
+    background-repeat: no-repeat;
 }
 
 h1,
@@ -118,6 +118,7 @@ main {
 .nav {
     display: flex;
     align-items: center;
+    margin-left: auto;
     gap: 1.4rem;
 }
 
@@ -176,7 +177,7 @@ main {
 
 /* hero */
 .hero {
-    padding: 5rem 0 3rem;
+    padding: 4rem 0 2rem;
 }
 
 .badge {
@@ -222,7 +223,7 @@ main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
-    margin: 3rem 0 1rem;
+    margin: 2rem 0 1rem;
 }
 
 .stat {
@@ -566,6 +567,8 @@ main {
 
 .thumb {
     width: 100%;
+    height: auto;
+    flex-shrink: 0;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 10px;
@@ -584,21 +587,37 @@ main {
 }
 
 .hero-grid {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 2.5rem;
     align-items: center;
 }
 
+/* The dotted field follows the portrait and fades before the text. */
+.hero-grid::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 -1rem 0 51%;
+    background:
+        radial-gradient(circle, color-mix(in srgb, var(--fg) 29%, transparent) 1px, transparent 1.4px) center / 18px 18px,
+        radial-gradient(ellipse at 72% 35%, #7857ff55, transparent 64%),
+        radial-gradient(ellipse at 28% 70%, #22d3ee42, transparent 60%);
+    mask-image: radial-gradient(ellipse, black 45%, transparent 73%);
+}
+
 .avatar {
     width: 100%;
-    max-width: 340px;
+    max-width: 350px;
     aspect-ratio: 1;
     object-fit: cover;
     justify-self: center;
     border-radius: 28px;
     border: 1px solid var(--border);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent), var(--shadow);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--card) 70%, transparent), var(--shadow);
 }
 
 @media (max-width: 760px) {
@@ -606,10 +625,20 @@ main {
         grid-template-columns: 1fr;
     }
 
+    .hero-grid::before {
+        inset: 0 -1rem auto;
+        height: 250px;
+    }
+
+    .hero-grid {
+        padding-top: 2rem;
+        gap: 1.75rem;
+    }
+
     .avatar {
-        max-width: 220px;
+        max-width: 184px;
         order: -1;
-        justify-self: start;
+        justify-self: center;
     }
 }
 .grid > *, .grid-2 > *, .hero-grid > * { min-width: 0; }
@@ -638,6 +667,30 @@ main {
     .actions { flex-direction: column; align-items: stretch; }
     .actions .btn { text-align: center; }
 }
-@media (max-width: 360px) {
-    .nav { width: 100%; justify-content: space-between; }
+#theme-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--fg);
+    cursor: pointer;
+}
+
+#theme-toggle:hover { background: var(--card-hover); color: var(--accent-2); }
+[data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
+
+@media (max-width: 440px) {
+    .site-header .container {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: .4rem;
+        padding-block: .45rem;
+    }
+    #theme-toggle { grid-area: 1 / 2; }
+    .nav { grid-column: 1 / -1; width: 100%; justify-content: space-between; }
+    .nav a { padding-block: .2rem; }
 }

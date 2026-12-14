@@ -26,6 +26,39 @@ const ogImage = new URL(url(image), Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const key = "boniface-portfolio-theme";
+        const system = window.matchMedia("(prefers-color-scheme: light)");
+        let choice;
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved === "light" || saved === "dark") choice = saved;
+        } catch { /* Storage may be disabled. */ }
+
+        function applyTheme() {
+          root.dataset.theme = choice ?? (system.matches ? "light" : "dark");
+          const button = document.getElementById("theme-toggle");
+          if (!button) return;
+          const next = root.dataset.theme === "dark" ? "light" : "dark";
+          button.title = "Switch to " + next + " mode";
+          button.setAttribute("aria-label", button.title);
+          button.hidden = false;
+        }
+
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+        document.addEventListener("DOMContentLoaded", () => {
+          applyTheme();
+          document.getElementById("theme-toggle")?.addEventListener("click", () => {
+            choice = root.dataset.theme === "dark" ? "light" : "dark";
+            applyTheme();
+            try { localStorage.setItem(key, choice); } catch { /* Keep the current page usable. */ }
+          });
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
