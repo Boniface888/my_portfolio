@@ -1,43 +1,17 @@
-# Astro Starter Kit: Minimal
+# Boniface Simon | Web Developer & Data Analyst
 
-```sh
-npm create astro@latest -- --template minimal
-```
+[Visit the portfolio](https://boniface888.github.io/my_portfolio/)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+An Astro portfolio featuring web applications and statistical research. The projects page filters case studies by discipline. Each Markdown entry generates a detail page.
 
-## 🚀 Project Structure
+## Local development
 
-Inside of your Astro project, you'll see the following folders and files:
+Use Node.js 22.23.4 or later and npm. Run `npm ci`, then `npm run dev`. Open the local URL with the `/my_portfolio/` base path.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Run `npm run validate` to build the site and check generated links and assets. Use `npm run preview` to review the production build.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Adding work
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Add a Markdown file in `src/content/projects/`. The schema in `src/content.config.ts` defines required fields. Set category to `web` or `statistics`, and use `featured: true` for homepage consideration.
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Place assets in `public/` and use the URL helper for repository-relative links. GitHub Actions publishes pushes to main to GitHub Pages.

@@ -13,7 +13,7 @@ const webCount = all.filter((p) => p.data.category === "web").length;
 const statsCount = all.filter((p) => p.data.category === "statistics").length;
 ---
 
-<BaseLayout title="Boniface | Web Developer & Statistician">
+<BaseLayout title="Boniface Simon | Web Developer & Data Analyst">
 	<section class="hero hero-grid">
 		<div>
 			<span class="badge reveal">
@@ -24,8 +24,8 @@ const statsCount = all.filter((p) => p.data.category === "statistics").length;
 				<br />I make sense of <span class="grad">data.</span>
 			</h1>
 			<p class="lead reveal d2">
-				Web developer and statistician. I design fast, clean websites
-				and turn messy data into clear decisions.
+				I'm Boniface Simon, a Web Developer and Data Analyst based in Ghana.
+				I build responsive web applications and use statistical models to answer practical questions.
 			</p>
 			<div class="actions reveal d3">
 				<a class="btn" href={url("projects")}>
@@ -34,22 +34,22 @@ const statsCount = all.filter((p) => p.data.category === "statistics").length;
 				<a class="btn secondary" href={url("contact")}>
 					Let's talk
 				</a>
-				<a class="btn secondary" href={url("resume.pdf")} download>
+				<a class="btn secondary" href={url("resume.pdf")} download="Boniface-Simon-CV.pdf">
 					Download CV
 				</a>
 			</div>
 		</div>
 		<img
 			class="avatar reveal d2"
-			src={url("images/profile.jpg")}
-			alt="Portrait of Boniface"
+			src={url("images/profile.jpeg")}
+			alt="Boniface Simon" fetchpriority="high"
 		/>
 	</section>
 
 	<div class="stats reveal d4">
 		<div class="stat">
 			<strong class="grad">{all.length}</strong>
-			<span>Projects shipped</span>
+			<span>Projects</span>
 		</div>
 		<div class="stat">
 			<strong class="grad">{webCount}</strong>
@@ -57,7 +57,7 @@ const statsCount = all.filter((p) => p.data.category === "statistics").length;
 		</div>
 		<div class="stat">
 			<strong class="grad">{statsCount}</strong>
-			<span>Statistics & analysis</span>
+			<span>Data analysis</span>
 		</div>
 	</div>
 
@@ -69,7 +69,7 @@ const statsCount = all.filter((p) => p.data.category === "statistics").length;
 	</div>
 	<div class="grid-2">
 		<div class="card">
-			<span class="icon">💻</span>
+			<span class="icon" aria-hidden="true">💻</span>
 			<h3>Web development</h3>
 			<p>
 				Fast, accessible, responsive websites and web apps, built with
@@ -77,11 +77,11 @@ const statsCount = all.filter((p) => p.data.category === "statistics").length;
 			</p>
 		</div>
 		<div class="card">
-			<span class="icon">📊</span>
-			<h3>Statistics & analysis</h3>
+			<span class="icon" aria-hidden="true">📊</span>
+			<h3>Data analysis</h3>
 			<p>
 				Statistical modelling, data analysis and visualization that
-				turns numbers into answers.
+				turn numbers into answers.
 			</p>
 		</div>
 	</div>

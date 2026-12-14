@@ -16,7 +16,7 @@ const { Content } = await render(project);
 const { title, description, tags, link, repo } = project.data;
 ---
 
-<BaseLayout title={`${title} | Boniface`} description={description}>
+<BaseLayout title={`${title} | Boniface Simon`} description={description} image={project.data.image}>
   <a class="back" href={url("projects")}>
     ← All projects
   </a>

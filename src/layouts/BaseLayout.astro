@@ -11,7 +11,7 @@ interface Props {
 }
 const {
   title,
-  description = "Portfolio of a web developer and statistician",
+  description = "Explore web applications and data analysis by Boniface Simon, a Web Developer and Data Analyst in Ghana with a background in Statistics with Computer Science.",
   image = "og-image.png",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -33,6 +33,19 @@ const ogImage = new URL(url(image), Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Boniface Simon" />
+    <meta property="og:image:alt" content={title} />
+    {image === "og-image.png" && (
+      <>
+        <meta property="og:image:width" content="1733" />
+        <meta property="og:image:height" content="907" />
+        <meta property="og:image:type" content="image/png" />
+      </>
+    )}
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <meta name="twitter:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,8 +56,9 @@ const ogImage = new URL(url(image), Astro.site);
     />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <Header />
-    <main>
+    <main id="main-content" tabindex="-1">
       <div class="container">
         <slot />
       </div>
