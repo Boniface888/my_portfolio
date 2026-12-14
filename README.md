@@ -8,7 +8,7 @@ An Astro portfolio featuring web applications and statistical research. The proj
 
 Use Node.js 22.23.4 or later and npm. Run `npm ci`, then `npm run dev`. Open the local URL with the `/my_portfolio/` base path.
 
-Run `npm run validate` to build the site and check generated links and assets. Use `npm run preview` to review the production build.
+Run `npm run validate` to type-check the source, build the site and verify generated links, assets and social preview images. Use `npm run preview` to review the production build.
 
 ## Adding work
 

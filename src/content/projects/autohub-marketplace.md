@@ -6,6 +6,8 @@ category: web
 tags: ["Web App", "Marketplace", "Render"]
 link: "https://autohub-marketplace.onrender.com"
 featured: true
+image: "images/projects/autohub.jpg"
+imageAlt: "AutoHub Ghana landing page with login and signup options"
 ---
 
 ## Overview
@@ -18,4 +20,4 @@ AutoHub Ghana is an online marketplace for buying and renting cars. Owners can l
 - Responsive design for phones and desktops
 
 ## Try it
-The app is live on Render's free tier, so the first load may take around 30 seconds while the server wakes up.
+The demo opens on the AutoHub Ghana welcome page. Sign in or create an account to explore listings. The first visit may take a little longer while the server starts.

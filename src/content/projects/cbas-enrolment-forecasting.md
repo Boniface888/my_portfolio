@@ -5,6 +5,8 @@ date: "2026"
 category: statistics
 tags: ["R", "Excel", "Regression", "Forecasting"]
 featured: true
+image: "images/projects/cbas.jpg"
+imageAlt: "CBAS enrolment rose from 4,905 students in 2012 to 12,547 in 2024"
 ---
 
 ## The planning question

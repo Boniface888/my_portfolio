@@ -9,9 +9,12 @@ const errors = [];
 for (const page of pages) {
   const html = readFileSync(join("dist", page), "utf8");
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(page + " lacks a title");
-  for (const [, value] of html.matchAll(/\s(?:href|src)=["']([^"']+)["']/g)) {
-    if (!value.startsWith("/") && !value.startsWith(origin + "/")) continue;
-    const url = new URL(value, origin);
+  const links = Array.from(html.matchAll(/\s(?:href|src)=["']([^"']+)["']/g), m => m[1]);
+  const preview = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (!preview?.startsWith(origin + base)) errors.push(page + " lacks a local social image URL");
+  else links.push(preview);
+  for (const value of links) {
+    const url = new URL(value, origin + base + page.replaceAll("\\", "/"));
     if (url.origin !== origin) continue;
     const path = decodeURIComponent(url.pathname);
     const file = join("dist", path.slice(base.length));

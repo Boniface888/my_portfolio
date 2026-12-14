@@ -16,7 +16,7 @@ const { Content } = await render(project);
 const { title, description, tags, link, repo } = project.data;
 ---
 
-<BaseLayout title={`${title} | Boniface Simon`} description={description} image={project.data.image}>
+<BaseLayout title={`${title} | Boniface Simon`} description={description} image={project.data.image} imageAlt={project.data.imageAlt}>
   <a class="back" href={url("projects")}>
     ← All projects
   </a>
@@ -41,6 +41,12 @@ const { title, description, tags, link, repo } = project.data;
       )}
     </p>
   </div>
+  {project.data.image && (
+    <a href={url(project.data.image)} aria-label={`Open full-size image for ${title}`}>
+      <img class="hero-img" src={url(project.data.image)} alt={project.data.imageAlt ?? title}
+        width="1280" height="720" />
+    </a>
+  )}
   <article class="prose reveal d2">
     <Content />
   </article>

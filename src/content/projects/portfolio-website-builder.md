@@ -6,6 +6,8 @@ category: web
 tags: ["HTML", "CSS", "JavaScript"]
 repo: "https://github.com/Boniface888/simple-portfolio-builder"
 featured: true
+image: "images/projects/builder.jpg"
+imageAlt: "Portfolio builder dashboard with fields for a name, professional title, photo and biography"
 ---
 
 ## Overview

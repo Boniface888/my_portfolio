@@ -7,13 +7,18 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "validate": "astro build && node scripts/check-site.mjs",
+    "build": "astro check && astro build && node scripts/check-site.mjs",
+    "check": "astro check",
+    "validate": "npm run build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }

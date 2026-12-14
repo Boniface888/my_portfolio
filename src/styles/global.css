@@ -1,7 +1,7 @@
 :root {
     --bg: #0a0b14;
     --fg: #eef0ff;
-    --muted: #9ba1c7;
+    --muted: #b9bfdf;
     --accent: #7c5cff;
     --accent-2: #22d3ee;
     --card: rgba(255, 255, 255, 0.04);
@@ -15,9 +15,9 @@
     :root {
         --bg: #f7f8ff;
         --fg: #14152b;
-        --muted: #5a6085;
+        --muted: #414765;
         --accent: #5b3df5;
-        --accent-2: #0891b2;
+        --accent-2: #00586f;
         --card: rgba(255, 255, 255, 0.8);
         --card-hover: #ffffff;
         --border: rgba(20, 21, 43, 0.1);
@@ -574,7 +574,9 @@ main {
 
 .hero-img {
     width: 100%;
-    max-height: 420px;
+    height: auto;
+    max-width: 56rem;
+    display: block;
     object-fit: cover;
     margin: 1.5rem 0;
     border-radius: var(--radius);
